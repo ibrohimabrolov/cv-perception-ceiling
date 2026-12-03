@@ -1,0 +1,93 @@
+{
+ "simple": [
+  {
+   "k": 1,
+   "errors_per_seed": 281.2,
+   "share_on_aliased_frames": 0.7944177793889785,
+   "aliased_frames_solved_share": 0.06694560669456062,
+   "n_aliased_frames": 239,
+   "n_test_frames": 4243
+  },
+  {
+   "k": 4,
+   "errors_per_seed": 158.2,
+   "share_on_aliased_frames": 0.6282149894029759,
+   "aliased_frames_solved_share": 0.5841004184100418,
+   "n_aliased_frames": 239,
+   "n_test_frames": 4243
+  }
+ ],
+ "lava1": [
+  {
+   "k": 1,
+   "errors_per_seed": 237.4,
+   "share_on_aliased_frames": 0.8477695192707573,
+   "aliased_frames_solved_share": 0.033653846153846145,
+   "n_aliased_frames": 208,
+   "n_test_frames": 4068
+  },
+  {
+   "k": 4,
+   "errors_per_seed": 131.2,
+   "share_on_aliased_frames": 0.6945614887856973,
+   "aliased_frames_solved_share": 0.5644230769230769,
+   "n_aliased_frames": 208,
+   "n_test_frames": 4068
+  }
+ ],
+ "lava2": [
+  {
+   "k": 1,
+   "errors_per_seed": 305.6,
+   "share_on_aliased_frames": 0.49275930835978565,
+   "aliased_frames_solved_share": 0.16000000000000003,
+   "n_aliased_frames": 175,
+   "n_test_frames": 4433
+  },
+  {
+   "k": 4,
+   "errors_per_seed": 181.4,
+   "share_on_aliased_frames": 0.38322378248463146,
+   "aliased_frames_solved_share": 0.6045714285714285,
+   "n_aliased_frames": 175,
+   "n_test_frames": 4433
+  }
+ ],
+ "aliasing_example": {
+  "frames": [
+   30,
+   1625
+  ],
+  "group_size": 45
+ },
+ "closed_loop_cases": [
+  {
+   "task": "lava2",
+   "seed": 3000003,
+   "k": 1,
+   "outcome": "timeout",
+   "steps": 324
+  },
+  {
+   "task": "lava2",
+   "seed": 3000003,
+   "k": 4,
+   "outcome": "success",
+   "steps": 18
+  },
+  {
+   "task": "lava1",
+   "seed": 3000029,
+   "k": 1,
+   "outcome": "lava",
+   "steps": 12
+  },
+  {
+   "task": "lava1",
+   "seed": 3000029,
+   "k": 4,
+   "outcome": "success",
+   "steps": 18
+  }
+ ]
+}

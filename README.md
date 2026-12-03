@@ -5,6 +5,8 @@ Final research project · Computer Vision (4-COV-10-413) · Ibrohim Abrolov (230
 
 📄 Report: [`report/CV_Final_Report_230129_Abrolov.pdf`](report/CV_Final_Report_230129_Abrolov.pdf) · 📊 All numbers: [`results/RESULTS.md`](results/RESULTS.md)
 
+**Live demo (3 min, no install):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ibrohimabrolov/cv-perception-ceiling/blob/main/demo.ipynb) — runs the trained models on mazes they have never seen.
+
 ---
 
 ## Question
@@ -27,6 +29,12 @@ Because Minigrid states can be enumerated, the best accuracy *any* policy that s
 
 <p align="center"><img src="results/figures/fig1_main.png" width="760"><br><img src="results/figures/fig2_view_size.png" width="420"></p>
 
+## Failure cases
+- On the S9N1 tasks, **79–85%** of single-frame errors fall on *aliased* frames, which no single-frame rule can solve; four frames solve **56–60%** of those frames.
+- Closed-loop failures are loops (timeouts) and isolated fatal steps into lava; four frames fix both in the examples below.
+
+<p align="center"><img src="results/figures/fig4_aliasing.png" width="760"><br><img src="results/figures/fig5_closed_loop_failures.png" width="520"></p>
+
 ## Repository
 ```
 src/gridnav.py         BFS shortest-path labels, egocentric observations, noisy-expert trajectories
@@ -39,6 +47,9 @@ src/train.py           one training run -> results/runs/*.json (+ .pt weights)
 src/runner.py          the full experiment grid (restartable)
 src/closed_loop.py     greedy rollouts of a trained model on unseen layouts
 src/analysis.py        tables (results/RESULTS.md) and figures (results/figures/)
+src/failure_cases.py   error decomposition and failure examples (results/failure_cases.json, fig4, fig5)
+src/demo_utils.py      helpers for demo.ipynb
+demo.ipynb             Colab demo
 results/runs/          every run: config, training history, per-frame test predictions; weights for the seed-0 main models
 ```
 
@@ -52,6 +63,7 @@ for a in "simple 7" "lava1 7" "lava2 7" "lava1 5" "lava1 3" "simple 7 test_eps05
 python runner.py                      # ~2 h on 2 CPU cores (63 runs)
 python closed_loop.py MiniGrid-LavaCrossingS9N1-v0 ../results/runs/main_lava1_k1_s0.json 100
 python analysis.py                    # writes results/RESULTS.md and results/figures/
+python failure_cases.py               # error decomposition and failure figures
 ```
 To only recompute the tables and figures from the saved runs, run the `ceilings.py` loop (it needs the datasets) and `python analysis.py`.
 
