@@ -3,7 +3,7 @@
 
 Final research project · Computer Vision (4-COV-10-413) · Ibrohim Abrolov (230129), CS-2 23
 
-📄 Report: [`report/CV_Final_Report_230129_Abrolov.pdf`](report/CV_Final_Report_230129_Abrolov.pdf) · 📊 All numbers: [`results/RESULTS.md`](results/RESULTS.md)
+📄 Report: [`report/CV_Final_Report_230129_Abrolov.pdf`](report/CV_Final_Report_230129_Abrolov.pdf) · 🖼 Poster: [`report/CV_Final_Poster_230129_Abrolov.pdf`](report/CV_Final_Poster_230129_Abrolov.pdf) · 🎬 Demo video: [`report/CV_Final_Demo_230129_Abrolov.mp4`](report/CV_Final_Demo_230129_Abrolov.mp4) · 📊 All numbers: [`results/RESULTS.md`](results/RESULTS.md)
 
 **Live demo (3 min, no install):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ibrohimabrolov/cv-perception-ceiling/blob/main/demo.ipynb) — runs the trained models on mazes they have never seen.
 
@@ -35,6 +35,22 @@ Because Minigrid states can be enumerated, the best accuracy *any* policy that s
 
 <p align="center"><img src="results/figures/fig4_aliasing.png" width="760"><br><img src="results/figures/fig5_closed_loop_failures.png" width="520"></p>
 
+## Data
+No external dataset is used. Every image is rendered by [Minigrid 3.2.0](https://minigrid.farama.org) (Farama Foundation) from fixed environment seeds, and every label comes from a BFS shortest-path computation on the true map (`src/gridnav.py`, checked by `src/test_labels.py`). `src/make_all_data.sh` regenerates all 19 splits in about a minute.
+
+## Key settings
+| Setting | Value |
+|---|---|
+| Tasks | SimpleCrossing S9N1, LavaCrossing S9N1, LavaCrossing S9N2 (+ S11N5 zero-shot) |
+| Observation | egocentric k×k view (7×7 main; 5×5, 3×3 ablation), 8 px per tile, average-pooled to 28×28 RGB |
+| History | 1 frame or 4 frames stacked on the channel axis |
+| Training data | noisy-expert trajectories, ε = 0.25 (ε = 0.5 stress test) on 2000 training layouts |
+| Model | 3 conv blocks (32/64/64, 3×3, max-pool) → FC 128 → 3 actions |
+| Loss / optimizer | soft cross-entropy over the set of optimal actions; Adam, lr 1e-3, batch 256 |
+| Stopping | at most 10 epochs, early stopping on validation accuracy (patience 2) |
+| Seeds | 5 training seeds for main runs, 3 for ablations |
+| Uncertainty | mean ± SD over seeds; 95% CI by bootstrapping test layouts (1000 resamples) |
+
 ## Repository
 ```
 src/gridnav.py         BFS shortest-path labels, egocentric observations, noisy-expert trajectories
@@ -50,6 +66,7 @@ src/analysis.py        tables (results/RESULTS.md) and figures (results/figures/
 src/failure_cases.py   error decomposition and failure examples (results/failure_cases.json, fig4, fig5)
 src/demo_utils.py      helpers for demo.ipynb
 demo.ipynb             Colab demo
+report/                final report, poster and a short demo video
 results/runs/          every run: config, training history, per-frame test predictions; weights for the seed-0 main models
 ```
 
@@ -73,3 +90,6 @@ To only recompute the tables and figures from the saved runs, run the `ceilings.
 - Frames are rendered at 8 px per tile and average-pooled to 28×28 before the CNN (a symbolic-input ablation shows no decision-relevant information is lost).
 - Ceilings are estimated on the expert-trajectory distribution; where inputs are rare the estimate is optimistic, so coverage is reported and key comparisons are repeated on well-covered frames.
 - References are listed in the report.
+
+## Author and assistance
+Individual project by Ibrohim Abrolov (230129, CS2-23), separate from the team project on reward shaping. Claude (Anthropic AI assistant) was used to write the code, run the experiments and draft the report, as stated in the report's assistance disclosure.
